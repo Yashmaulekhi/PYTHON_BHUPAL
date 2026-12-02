@@ -1,1 +1,71 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cricket-green: #1a7a3a;
+  --color-cricket-dark: #0d4f24;
+  --color-cricket-light: #2ecc71;
+  --color-cricket-gold: #f39c12;
+  --color-cricket-red: #e74c3c;
+  --color-cricket-cream: #fdf6e3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0d4f24 0%, #1a7a3a 50%, #2ecc71 100%);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.quote-card {
+  background: linear-gradient(135deg, #fdf6e3 0%, #fff9e6 100%);
+  border-left: 4px solid #f39c12;
+}
+
+.bat-card {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+}
+
+.ball-card {
+  background: linear-gradient(135deg, #f0fff4 0%, #e8f8f0 100%);
+}
+
+.practice-card {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+}
+
+.section-divider {
+  background: linear-gradient(90deg, transparent, #1a7a3a, transparent);
+  height: 2px;
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
