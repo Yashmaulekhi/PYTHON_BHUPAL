@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏏 Cricket World - Practice, Bats, Balls & Quotes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0d4f24 0%, #1a7a3a 50%, #2ecc71 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .quote-card {
+            background: linear-gradient(135deg, #fdf6e3 0%, #fff9e6 100%);
+            border-left: 4px solid #f39c12;
+        }
+        
+        .practice-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+        }
+        
+        .bat-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+        }
+        
+        .ball-card {
+            background: linear-gradient(135deg, #f0fff4 0%, #e8f8f0 100%);
+        }
+        
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #1a7a3a, transparent);
+            height: 2px;
+        }
+        
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce-slow 3s ease-in-out infinite;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #f39c12;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="bg-green-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl">🏏</span>
+                <span class="text-xl font-bold">Cricket World</span>
+            </div>
+            
+            <div class="hidden md:flex gap-6">
+                <a href="#home" class="nav-link hover:text-yellow-400 transition">Home</a>
+                <a href="#practice" class="nav-link hover:text-yellow-400 transition">Practice</a>
+                <a href="#bats" class="nav-link hover:text-yellow-400 transition">Bats</a>
+                <a href="#balls" class="nav-link hover:text-yellow-400 transition">Balls</a>
+                <a href="#quotes" class="nav-link hover:text-yellow-400 transition">Quotes</a>
+            </div>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-2xl">☰</button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-green-900 px-4 pb-4 flex flex-col gap-3">
+            <a href="#home" class="hover:text-yellow-400 transition">Home</a>
+            <a href="#practice" class="hover:text-yellow-400 transition">Practice</a>
+            <a href="#bats" class="hover:text-yellow-400 transition">Bats</a>
+            <a href="#balls" class="hover:text-yellow-400 transition">Balls</a>
+            <a href="#quotes" class="hover:text-yellow-400 transition">Quotes</a>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-20 px-4 relative overflow-hidden">
+        <div class="absolute top-10 right-10 text-8xl opacity-20 animate-bounce-slow">🏏</div>
+        <div class="absolute bottom-10 left-10 text-6xl opacity-20 animate-spin-slow">⚾</div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10 fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">🏏 Cricket World</h1>
+            <p class="text-xl md:text-2xl mb-8 text-green-100">
+                Your ultimate guide to cricket practice, equipment & inspiration
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#practice" class="bg-yellow-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-yellow-600 transition shadow-lg">
+                    🏏 Practice Tips
+                </a>
+                <a href="#bats" class="bg-white text-green-900 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition shadow-lg">
+                    🏏 Explore Bats
+                </a>
+                <a href="#quotes" class="bg-green-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-600 transition shadow-lg">
+                    💬 Famous Quotes
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Tips Section -->
+    <section id="practice" class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-green-900 mb-4">🏏 Cricket Practice Guide</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Master the game with these essential practice tips for batting, bowling, fielding and more!
+                </p>
+                <div class="section-divider w-32 mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for tip in practice_tips %}
+                <div class="practice-card rounded-xl p-6 border border-blue-100 card-hover">
+                    <div class="text-4xl mb-4">{{ tip.icon }}</div>
+                    <h3 class="text-xl font-bold text-green-900 mb-2">{{ tip.title }}</h3>
+                    <p class="text-gray-600 mb-4">{{ tip.description }}</p>
+                    <ul class="space-y-2">
+                        {% for t in tip.tips %}
+                        <li class="flex items-start gap-2 text-sm text-gray-700">
+                            <span class="text-green-500 mt-0.5">✓</span>
+                            {{ t }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bats Section -->
+    <section id="bats" class="py-16 px-4 bg-gradient-to-b from-red-50 to-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-green-900 mb-4">🏏 Types of Cricket Bats</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Choose the right bat for your game. From professional English willow to gully cricket specials!
+                </p>
+                <div class="section-divider w-32 mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for bat in bats %}
+                <div class="bat-card rounded-xl p-6 border border-red-100 card-hover">
+                    <div class="text-5xl mb-4 text-center">🏏</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 text-center">{{ bat.name }}</h3>
+                    <p class="text-gray-600 text-sm mb-4 text-center">{{ bat.description }}</p>
+                    <div class="bg-red-100 rounded-lg p-3 mb-4">
+                        <p class="text-sm font-semibold text-red-700">💰 Price Range: {{ bat.price_range }}</p>
+                    </div>
+                    <ul class="space-y-2">
+                        {% for feature in bat.features %}
+                        <li class="flex items-start gap-2 text-sm text-gray-700">
+                            <span class="text-red-500 mt-0.5">🏏</span>
+                            {{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- Balls Section -->
+    <section id="balls" class="py-16 px-4 bg-gradient-to-b from-green-50 to-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-green-900 mb-4">⚾ Types of Cricket Balls</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Different balls for different formats and levels of cricket. Know your equipment!
+                </p>
+                <div class="section-divider w-32 mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for ball in balls %}
+                <div class="ball-card rounded-xl p-6 border border-green-100 card-hover">
+                    <div class="text-5xl mb-4 text-center">
+                        {% if 'Red' in ball.name %}🔴
+                        {% elif 'White' in ball.name %}⚪
+                        {% elif 'Pink' in ball.name %}🩷
+                        {% elif 'Tennis' in ball.name %}🎾
+                        {% elif 'Training' in ball.name %}⚫
+                        {% else %}🟡
+                        {% endif %}
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 text-center">{{ ball.name }}</h3>
+                    <p class="text-gray-600 text-sm mb-4 text-center">{{ ball.description }}</p>
+                    <div class="bg-green-100 rounded-lg p-3 mb-4">
+                        <p class="text-sm font-semibold text-green-700">🏆 Used In: {{ ball.used_in }}</p>
+                    </div>
+                    <ul class="space-y-2">
+                        {% for feature in ball.features %}
+                        <li class="flex items-start gap-2 text-sm text-gray-700">
+                            <span class="text-green-600 mt-0.5">●</span>
+                            {{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- Quotes Section -->
+    <section id="quotes" class="py-16 px-4 bg-gradient-to-b from-amber-50 to-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-green-900 mb-4">💬 Famous Cricket Quotes</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Words of wisdom from cricket legends that inspire millions around the world!
+                </p>
+                <div class="section-divider w-32 mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for quote in quotes %}
+                <div class="quote-card rounded-xl p-6 card-hover">
+                    <div class="text-3xl mb-3">
+                        {% if 'India' in quote.role %}🇮🇳
+                        {% elif 'Australia' in quote.role %}🇦🇺
+                        {% elif 'Pakistan' in quote.role %}🇵🇰
+                        {% elif 'Trinidad' in quote.role %}🇹🇹
+                        {% elif 'West Indies' in quote.role %}🇧🇧
+                        {% else %}🏏
+                        {% endif %}
+                    </div>
+                    <p class="text-gray-800 italic text-lg mb-4 leading-relaxed">"{{ quote.text }}"</p>
+                    <div class="border-t border-amber-200 pt-3">
+                        <p class="font-bold text-green-900">{{ quote.author }}</p>
+                        <p class="text-sm text-gray-500">{{ quote.role }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-green-900 text-white py-10 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="text-4xl mb-4">🏏</div>
+            <h3 class="text-2xl font-bold mb-2">Cricket World</h3>
+            <p class="text-green-200 mb-6">Your ultimate guide to cricket practice, equipment & inspiration</p>
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#home" class="hover:text-yellow-400 transition">Home</a>
+                <a href="#practice" class="hover:text-yellow-400 transition">Practice</a>
+                <a href="#bats" class="hover:text-yellow-400 transition">Bats</a>
+                <a href="#balls" class="hover:text-yellow-400 transition">Balls</a>
+                <a href="#quotes" class="hover:text-yellow-400 transition">Quotes</a>
+            </div>
+            <div class="border-t border-green-700 pt-6">
+                <p class="text-green-300 text-sm">© 2024 Cricket World. Powered by Python & FastAPI 🐍</p>
+                <p class="text-green-400 text-xs mt-2">🏏 Play Hard. Play Fair. Play Cricket. 🏏</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
